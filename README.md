@@ -16,6 +16,8 @@ Acre Aura was inspired by the challenges people face when searching for properti
 
 Traditional property discovery can involve scattered information and multiple communication channels. Our goal is to make the process more organized, accessible, and convenient through a single digital platform.
 
+Source-Antler India ( App -HouseEazy)
+
 3. Key Features
 
 - Home Page: Introduces the platform and provides easy navigation.
