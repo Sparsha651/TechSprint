@@ -6,11 +6,13 @@ import Link from "next/link";
 
 import AuthLayout from "@/components/common/AuthLayout";
 import AuthButton from "@/components/common/AuthButton";
+import { sendPhoneOtp } from "@/lib/phoneAuth";
 
 import "./page.css";
 
 export default function SignupPage() {
   const router = useRouter();
+  const [loading, setLoading] = useState(false);
 
   const [formData, setFormData] = useState({
     name: "",
@@ -32,17 +34,36 @@ export default function SignupPage() {
     });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
-    if (!/^[0-9]{10}$/.test(formData.phone)) {
+    if (!/^[6-9]\d{9}$/.test(formData.phone)) {
       alert("Please enter a valid 10-digit mobile number.");
       return;
     }
 
-    router.push(
-      `/verify-otp?type=signup&phone=${encodeURIComponent(formData.phone)}`
-    );
+    try {
+      setLoading(true);
+
+      sessionStorage.setItem(
+        "acreAuraSignupData",
+        JSON.stringify(formData)
+      );
+
+      const fullPhone = "+91" + formData.phone;
+
+      await sendPhoneOtp(fullPhone);
+
+      router.push(
+        `/verify-otp?type=signup&phone=${encodeURIComponent(fullPhone)}`
+      );
+    } catch (error) {
+      console.error(error);
+      alert(error.message || "Unable to send OTP. Please try again.");
+      sessionStorage.removeItem("acreAuraSignupData");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -177,9 +198,12 @@ export default function SignupPage() {
               <option value="Not Decided">Not Decided</option>
             </select>
           </div>
-
-          <AuthButton className="signup-submit">
-            Continue to Verify OTP
+<div id="recaptcha-container"></div>
+          <AuthButton
+            id="signup-otp-button"
+            className="signup-submit"
+          >
+            {loading ? "Sending OTP..." : "Continue to Verify OTP"}
           </AuthButton>
         </form>
 

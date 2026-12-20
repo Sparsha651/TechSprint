@@ -38,3 +38,11 @@
 .bottom-nav-item:hover {
   color: #f07861;
 }
+/* AI Assistant navigation */
+.bottom-nav-item:last-child {
+  font-size: 10px;
+}
+
+.bottom-nav-item:last-child .nav-icon {
+  font-size: 23px;
+}

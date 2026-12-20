@@ -9,6 +9,7 @@ const navItems = [
   { name: "Property", path: "/properties", icon: "▦" },
   { name: "Leads", path: "/leads", icon: "♧" },
   { name: "Community", path: "/community", icon: "♙" },
+  { name: "AI Assistant", path: "/ai-assistant", icon: "✧" },
 ];
 
 export default function Navbar() {

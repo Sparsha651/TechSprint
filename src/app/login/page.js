@@ -2,23 +2,40 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+
 import AuthLayout from "../../components/common/AuthLayout";
 import AuthButton from "../../components/common/AuthButton";
+import { sendPhoneOtp } from "@/lib/phoneAuth";
+
 import "./page.css";
 
 export default function LoginPage() {
     const router = useRouter();
     const [phone, setPhone] = useState("");
+    const [loading, setLoading] = useState(false);
 
-    const handleSendOTP = () => {
+    const handleSendOTP = async () => {
         if (!/^[6-9]\d{9}$/.test(phone)) {
             alert("Please enter a valid 10-digit mobile number.");
             return;
         }
 
-        router.push(
-            `/verify-otp?type=login&phone=${encodeURIComponent("+91" + phone)}`
-        );
+        try {
+            setLoading(true);
+
+            const fullPhone = "+91" + phone;
+
+            await sendPhoneOtp(fullPhone);
+
+            router.push(
+                `/verify-otp?type=login&phone=${encodeURIComponent(fullPhone)}`
+            );
+        } catch (error) {
+            console.error("Login OTP error:", error);
+            alert(error.message || "Unable to send OTP. Please try again.");
+        } finally {
+            setLoading(false);
+        }
     };
 
     return (
@@ -43,9 +60,12 @@ export default function LoginPage() {
                             }
                         />
                     </div>
-
-                    <AuthButton onClick={handleSendOTP}>
-                        Send OTP
+<div id="recaptcha-container"></div>
+                    <AuthButton
+                        id="login-otp-button"
+                        onClick={handleSendOTP}
+                    >
+                        {loading ? "Sending OTP..." : "Send OTP"}
                     </AuthButton>
 
                     <p className="signup-text">
