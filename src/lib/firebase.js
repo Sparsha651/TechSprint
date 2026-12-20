@@ -1,18 +1,29 @@
-import { initializeApp, getApps } from "firebase/app";
+import { initializeApp, getApps, getApp } from "firebase/app";
+import { getAuth } from "firebase/auth";
 import { getDatabase } from "firebase/database";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyCK_n69CK2HmJLwhX-EJmvdahdKtiD-jXg",
-  authDomain: "acre-aura.firebaseapp.com",
-  databaseURL: "https://acre-aura-default-rtdb.asia-southeast1.firebasedatabase.app",
-  projectId: "acre-aura",
-  storageBucket: "acre-aura.firebasestorage.app",
-  messagingSenderId: "757407434654",
-  appId: "1:757407434654:web:7b9c9bb2f04426f72af88f"
+  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
+  authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
+  projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
+  databaseURL: process.env.NEXT_PUBLIC_FIREBASE_DATABASE_URL,
+  storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
+  appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
 };
 
+// Initialize Firebase only once
 const app = getApps().length
-  ? getApps()[0]
+  ? getApp()
   : initializeApp(firebaseConfig);
 
-export const database = getDatabase(app);
+// Firebase Authentication
+export const auth = getAuth(app);
+
+// Firebase Realtime Database
+export const database = getDatabase(
+  app,
+  process.env.NEXT_PUBLIC_FIREBASE_DATABASE_URL
+);
+
+export default app;

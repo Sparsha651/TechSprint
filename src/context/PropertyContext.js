@@ -1,6 +1,12 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState } from "react";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+} from "react";
+
 import { ref, onValue } from "firebase/database";
 import { database } from "../lib/firebase";
 
@@ -13,13 +19,17 @@ export function PropertyProvider({ children }) {
 
   useEffect(() => {
     const propertiesRef = ref(database, "properties");
-    console.log("CONNECTED DATABASE:", database.app.options.databaseURL);
-console.log("READING PATH:", propertiesRef.toString());
+
+    console.log(
+      "CONNECTED DATABASE:",
+      database.app.options.databaseURL
+    );
+
+    
     const unsubscribe = onValue(
       propertiesRef,
       (snapshot) => {
         const data = snapshot.val() || {};
-        console.log("LATEST FIREBASE DATA:", JSON.stringify(data));
 
         const propertyList = Object.entries(data).map(
           ([id, property]) => ({
@@ -31,10 +41,12 @@ console.log("READING PATH:", propertiesRef.toString());
         setProperties(propertyList);
         setLoading(false);
         setError("");
+
+        console.log("FIREBASE PROPERTIES:", propertyList);
       },
       (err) => {
-        console.error("Firebase error:", err);
-        setError("Unable to load properties.");
+        console.error("Firebase property error:", err);
+        setError("Unable to load properties from Firebase.");
         setLoading(false);
       }
     );
