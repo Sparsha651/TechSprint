@@ -12,9 +12,18 @@ const firebaseConfig = {
   appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
 };
 
-const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+// Initialize Firebase only once
+const app = getApps().length
+  ? getApp()
+  : initializeApp(firebaseConfig);
 
+// Firebase Authentication
 export const auth = getAuth(app);
-export const database = getDatabase(app);
+
+// Firebase Realtime Database
+export const database = getDatabase(
+  app,
+  process.env.NEXT_PUBLIC_FIREBASE_DATABASE_URL
+);
 
 export default app;
