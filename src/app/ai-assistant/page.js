@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
-
+import Navbar from "@/components/common/navbar";
 export default function AIAssistantPage() {
   const [messages, setMessages] = useState([]);
   const [input, setInput] = useState("");
@@ -186,7 +186,7 @@ export default function AIAssistantPage() {
             {loading ? "..." : "Send"}
           </button>
         </form>
-
+<Navbar />
       </div>
     </main>
   );
