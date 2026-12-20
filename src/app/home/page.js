@@ -17,8 +17,7 @@ export default function HomePage() {
           All rights reserved.
         </footer>
       </main>
-
-      <Navbar />
+    <Navbar />
     </>
   );
 }
